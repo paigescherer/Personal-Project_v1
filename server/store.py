@@ -251,7 +251,7 @@ def transcript_md(case):
     if case["files"]:
         lines += ["**Attached:** " + ", ".join(f["name"] for f in case["files"]), ""]
     for m in case["messages"]:
-        label = {"opening": "opening view", "round": f"discussion round {m['round']}", "reply": "reply", "say": "to the room"}.get(m["kind"], m["kind"])
+        label = {"opening": "opening view", "round": f"discussion round {m['round']}", "reply": "reply", "say": "to the room", "voice": "spoken reply"}.get(m["kind"], m["kind"])
         lines += [f"## {speaker(m['who'])} · {label}", ""]
         if m.get("position"):
             lines += [f"*{m['position']}*", ""]

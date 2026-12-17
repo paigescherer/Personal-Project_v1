@@ -8,6 +8,12 @@ import uuid
 from . import engine, store
 
 ROUNDS = 2
+
+SPOKEN = ("# Right now\nPaige is talking with the council out loud, across the table, and your reply will be spoken by a "
+          "voice. Answer the way you would speak: two to four sentences, under 60 words. No POSITION line, no lists, no "
+          "links, no markdown, no stage directions. If you are unsure of a fact, say so in words. Speak from your own lens "
+          "and answer her, not the room in general.")
+VOICE = "Paige has just said the last entry above, aloud. Reply to her now."
 TRANSCRIPT_BUDGET = 45000
 
 subscribers = {}   # case id -> set of queues
@@ -41,7 +47,7 @@ def source_rules():
             "hand, mark \"(unverified)\".")
 
 
-def panelist_system(who, private=False):
+def panelist_system(who, private=False, spoken=False):
     me = store.member(who)
     others = "\n".join(f"- {m['name']}: {m['one_line']}" for m in store.members() if m["id"] != who)
     journal = store.memory_tail(who)
@@ -65,6 +71,8 @@ A fifth, the Loom, never argues; it listens and distils what holds.
         parts.append("# Right now\nPaige has stepped into your alcove for a private one-to-one. Talk with her directly and "
                      "candidly, as yourself. No POSITION line. Under 160 words unless she asks for more. If you cite "
                      "sources, give them as markdown links.")
+    elif spoken:
+        parts.append(SPOKEN)
     else:
         parts.append("# Format of every statement to the room\nLine 1: `POSITION: ` then your current position in one sentence "
                      "of at most 25 words.\nThen a blank line and your statement.\nIf you used sources, finish with a line "
@@ -84,7 +92,7 @@ def transcript(case):
     lines = []
     for m in case["messages"]:
         label = {"opening": "opening view", "round": f"discussion round {m['round']}", "reply": "reply to Paige",
-                 "say": "to the room"}.get(m["kind"], m["kind"])
+                 "say": "to the room", "voice": "spoken reply to Paige"}.get(m["kind"], m["kind"])
         head = f"[{store.speaker(m['who'])} · {label}]"
         pos = f"Position: {m['position']}\n" if m.get("position") else ""
         lines.append(f"{head}\n{pos}{m['text']}")
@@ -106,7 +114,7 @@ def parse_json(text):
 
 # ---- one voice speaking ----------------------------------------------------
 
-async def speak(case, who, kind, task, round_=0, search=False):
+async def speak(case, who, kind, task, round_=0, search=False, spoken=False):
     cid, mid = case["id"], uuid.uuid4().hex[:10]
     live.setdefault(cid, {})[mid] = {"id": mid, "who": who, "kind": kind, "round": round_, "text": ""}
     emit(cid, type="start", id=mid, who=who, kind=kind, round=round_)
@@ -121,7 +129,7 @@ async def speak(case, who, kind, task, round_=0, search=False):
 
     try:
         prompt = "\n\n".join(p for p in (case_block(case), transcript(case), "# Your turn\n" + task) if p)
-        text = await engine.run(panelist_system(who), prompt, search=search, on_delta=on_delta, on_reset=on_reset,
+        text = await engine.run(panelist_system(who, spoken=spoken), prompt, search=search, on_delta=on_delta, on_reset=on_reset,
                                 on_status=lambda s: emit(cid, type="status", id=mid, who=who, status=s))
         return {"who": who, "kind": kind, "round": round_, "text": text, "id": mid}
     except Exception as e:
@@ -131,9 +139,10 @@ async def speak(case, who, kind, task, round_=0, search=False):
         live[cid].pop(mid, None)
 
 
-async def everyone(case, kind, task, round_=0, search=False):
-    """All four speak at once, none hearing the others until all have finished."""
-    results = await asyncio.gather(*(speak(case, m["id"], kind, task, round_, search) for m in store.members()))
+async def everyone(case, kind, task, round_=0, search=False, who=None, spoken=False):
+    """The named members (all four by default) speak at once, none hearing the others until all have finished."""
+    ids = who or [m["id"] for m in store.members()]
+    results = await asyncio.gather(*(speak(case, i, kind, task, round_, search, spoken) for i in ids))
     for r in results:
         if r:
             msg = store.add_message(case, r["who"], r["kind"], r["text"], r["round"])
@@ -198,6 +207,60 @@ async def argue(case):
     await room(case, work)
     spawn(journal(case))
 
+
+
+# ---- talking out loud ------------------------------------------------------
+
+async def pick_speakers(case, text):
+    """Who answers a spoken remark: anyone she names, otherwise the one or two the chair picks."""
+    ids = [m["id"] for m in store.members()]
+    low = text.lower()
+    if re.search(r"\b(everyone|everybody|all of you|each of you|all four|whole council)\b", low):
+        return ids
+    named = [i for i in ids if i in low]
+    if named:
+        return named
+    roster = "\n".join(f"- {m['id']}: {m['one_line']}" for m in store.members())
+    recent = "\n".join(f"{m['who']}: {m['text'][:240]}" for m in case["messages"][-6:])
+    ask = (f"Members:\n{roster}\n\nRecent conversation:\n{recent}\n\nPaige just said aloud: \"{text}\"\n\n"
+           "Who should answer, in order? Choose the one or two members whose lens bears most on what she said, and prefer "
+           "someone who has not just spoken. Reply ONLY with JSON: {\"speakers\": [\"id\"]}")
+    try:
+        out = await engine.run("You chair a four-member council and decide who answers next. Reply with JSON only.",
+                               ask, model="haiku", timeout=30)
+        picked = [i for i in parse_json(out).get("speakers", []) if i in ids][:2]
+    except Exception:
+        picked = []
+    if picked:
+        return picked
+    spoken = [m["who"] for m in case["messages"] if m["kind"] == "voice"]
+    return sorted(ids, key=spoken.count)[:2]
+
+
+_pending_journal = {}
+
+
+def journal_later(case, delay=60):
+    """Spoken talk moves fast, so the journals are written once it goes quiet."""
+    old = _pending_journal.pop(case["id"], None)
+    if old:
+        old.cancel()
+
+    async def wait():
+        await asyncio.sleep(delay)
+        _pending_journal.pop(case["id"], None)
+        await journal(case)
+    _pending_journal[case["id"]] = spawn(wait())
+
+
+async def voice(case, text):
+    async def work():
+        msg = store.add_message(case, "user", "say", text)
+        emit(case["id"], type="message", message=msg)
+        who = await pick_speakers(case, text)
+        await everyone(case, "voice", VOICE, who=who, spoken=True)
+    await room(case, work)
+    journal_later(case)
 
 # ---- the Loom --------------------------------------------------------------
 

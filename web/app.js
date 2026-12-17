@@ -70,7 +70,7 @@ function toast(text) {
 
 const member = (id) => S.members.find((m) => m.id === id);
 const nameOf = (id) => (id === "user" ? "You" : id === "loom" ? "The Loom" : member(id)?.name ?? id);
-const kindLabel = (m) => ({ opening: "Opening view", round: `Discussion ${m.round}`, reply: "Reply to you", say: "To the room" }[m.kind] ?? m.kind);
+const kindLabel = (m) => ({ opening: "Opening view", round: `Discussion ${m.round}`, reply: "Reply to you", say: "To the room", voice: "Spoken" }[m.kind] ?? m.kind);
 const sourcesHtml = (list) => (list || []).map((s) =>
   `<a class="src ${s.tier}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.tier === "blocked" ? "Rejected by the source rules" : s.note || s.url)}">${esc(s.title)}</a>`).join("");
 
@@ -277,10 +277,11 @@ async function showAudience(room) {
 function renderFloor() {
   const said = $("#said");
   const last = S.case?.messages.filter((m) => m.who === "user").at(-1);
-  said.classList.toggle("busy", S.busy);
-  said.textContent = S.busy ? "the council is speaking" : last ? `You: ${last.text}` : "";
+  const v = voiceStatus();
+  said.classList.toggle("busy", S.busy || !!v);
+  said.textContent = v || (S.busy ? "the council is speaking" : last ? `You: ${last.text}` : "");
   const quiet = !S.case || S.busy || !S.case.messages.some((m) => m.who !== "user");
-  $$("#say button:not(#open-record)").forEach((b) => (b.disabled = quiet));
+  $$("#say button:not(#open-record):not(#voice)").forEach((b) => (b.disabled = quiet));
   $("#say-text").disabled = quiet;
 }
 
@@ -318,6 +319,7 @@ function renderAll() {
 // ---- live events ---------------------------------------------------------------
 function openCase(id) {
   S.es?.close();
+  voiceOff();
   Object.assign(S, { case: null, live: {}, idx: {}, busy: false, weaving: false, room: null, plive: null });
   closeDrawers();
   localStorage.setItem("case", id);
@@ -343,10 +345,11 @@ function handle(ev) {
       if (ev.temp) delete S.live[ev.temp];
       S.case.messages.push(ev.message);
       if (ev.message.who !== "user") renderAlcove(ev.message.who);
+      if (ev.message.kind === "voice") voiceHear(ev.message);
       renderFloor(); renderRecord(); drawLines();
       break;
     case "stage": setStage(ev.stage); break;
-    case "busy": S.busy = ev.busy; renderFloor(); if (!ev.busy) renderAlcoves(); break;
+    case "busy": S.busy = ev.busy; renderFloor(); if (!ev.busy) { renderAlcoves(); voiceIdle(); } break;
     case "weaving": S.weaving = ev.on; renderTable(); break;
     case "table": S.case.table = ev.table; S.case.audiences = {}; S.room = null; S.weaving = false; renderTable(); refreshCases(); break;
     case "error": toast(ev.error); break;
@@ -492,27 +495,156 @@ function showView(name) {
   if (name === "council") requestAnimationFrame(drawLines);
 }
 
-// Dictation uses the browser's own speech recognition, so it needs no key.
-function setupMic() {
-  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition, btn = $("#mic");
-  if (!Rec) { btn.onclick = () => toast("This browser has no built-in dictation. Chrome and Edge do."); return; }
-  let rec = null;
-  btn.onclick = () => {
-    if (rec) return rec.stop();
-    rec = new Rec();
-    rec.interimResults = true;
-    rec.lang = "en-US";
-    const before = $("#say-text").value;
-    rec.onresult = (e) => { $("#say-text").value = (before + " " + [...e.results].map((r) => r[0].transcript).join("")).trim(); };
-    rec.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("The microphone is blocked here. Open the app in its own browser tab and allow the microphone.");
-      else if (e.error !== "no-speech" && e.error !== "aborted") toast("Dictation stopped: " + e.error);
-    };
-    rec.onend = () => { rec = null; btn.classList.remove("solid"); btn.textContent = "Mic"; };
-    btn.classList.add("solid");
-    btn.textContent = "Listening…";
-    try { rec.start(); } catch { rec = null; }
+// ---- voice mode ---------------------------------------------------------------
+// Hands-free: it listens, sends when you stop talking, speaks the replies, then
+// listens again. Hearing uses the browser's speech recognition; speaking uses
+// the voice service when a key is set, otherwise the browser's own voices.
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const V = { on: false, state: "off", rec: null, heard: "", interim: "", timer: null, queue: [], playing: false, stop: null, service: false, who: null };
+const BROWSER_VOICE = { archivist: { pitch: 0.85, rate: 0.98 }, alchemist: { pitch: 1.1, rate: 1.08 }, keeper: { pitch: 1.0, rate: 0.9 }, cartographer: { pitch: 0.95, rate: 1.0 } };
+
+function voiceStatus() {
+  if (!V.on) return "";
+  if (V.state === "listening") return `${V.heard} ${V.interim}`.trim() || "listening. just talk";
+  if (V.state === "speaking") return `${nameOf(V.who)} is speaking. press space to cut in`;
+  return "thinking";
+}
+
+function stopRec() {
+  clearTimeout(V.timer);
+  const r = V.rec;
+  V.rec = null;
+  if (r) { r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch { /* already stopped */ } }
+}
+
+function voiceListen(resume = false) {
+  if (!V.on || S.busy || V.playing || V.queue.length) return;
+  if (!resume) { V.heard = ""; V.interim = ""; }
+  V.state = "listening";
+  renderFloor();
+  if (V.rec) return;
+  const rec = new Rec(), base = V.heard;
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.lang = "en-US";
+  rec.onresult = (e) => {
+    let fin = "", inter = "";
+    for (const r of e.results) { if (r.isFinal) fin += r[0].transcript; else inter += r[0].transcript; }
+    V.heard = `${base} ${fin}`.trim();
+    V.interim = inter.trim();
+    renderFloor();
+    clearTimeout(V.timer);
+    V.timer = setTimeout(voiceSend, V.interim ? 1800 : 1200);   // a pause means you have finished
   };
+  rec.onerror = (e) => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      toast("The microphone is blocked here. Open the app in its own browser tab and allow the microphone.");
+      voiceOff();
+    }
+  };
+  rec.onend = () => { V.rec = null; if (V.on && V.state === "listening") setTimeout(() => voiceListen(true), 200); };
+  V.rec = rec;
+  try { rec.start(); } catch { V.rec = null; }
+}
+
+function voiceSend() {
+  const text = `${V.heard} ${V.interim}`.trim();
+  if (!text || !V.on || V.state !== "listening") return;
+  stopRec();
+  V.state = "thinking";
+  renderFloor();
+  post(`/cases/${S.case.id}/voice`, { text }).catch((e) => { toast(e.message); voiceListen(); });
+}
+
+function voiceHear(m) {
+  if (!V.on) return;
+  V.queue.push(m);
+  voicePlay();
+}
+
+async function voicePlay() {
+  if (V.playing || !V.on) return;
+  const m = V.queue.shift();
+  if (!m) return voiceIdle();
+  V.playing = true; V.state = "speaking"; V.who = m.who;
+  const el = $(`.alcove[data-who="${m.who}"]`);
+  el.classList.add("speaking");
+  $("#room").classList.add("voicing");
+  renderFloor();
+  await speakAloud(m.who, m.text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\(unverified\)/gi, "").replace(/[*_`#]/g, ""));
+  el.classList.remove("speaking");
+  $("#room").classList.remove("voicing");
+  V.playing = false; V.stop = null;
+  voicePlay();
+}
+
+function speakAloud(who, text) {
+  return new Promise(async (resolve) => {
+    if (V.service) {
+      try {
+        const r = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who, text }) });
+        if (!r.ok) throw new Error((await r.json()).detail);
+        const audio = new Audio(URL.createObjectURL(await r.blob()));
+        audio.onended = audio.onerror = resolve;
+        V.stop = () => { audio.pause(); resolve(); };
+        if (!V.on) return resolve();
+        await audio.play();
+        return;
+      } catch (e) {
+        V.service = false;
+        toast(`${e.message || "The voice service failed"}. Using the browser's voice instead.`);
+      }
+    }
+    if (!window.speechSynthesis || !V.on) return resolve();
+    const u = new SpeechSynthesisUtterance(text);
+    const english = speechSynthesis.getVoices().filter((v) => v.lang.startsWith("en"));
+    const i = S.members.findIndex((m) => m.id === who);
+    if (english.length) u.voice = english[(i * 3) % english.length];
+    Object.assign(u, BROWSER_VOICE[who] || {});
+    u.onend = u.onerror = resolve;
+    V.stop = () => { speechSynthesis.cancel(); resolve(); };
+    speechSynthesis.speak(u);
+  });
+}
+
+function voiceIdle() {
+  if (V.on && !S.busy && !V.playing && !V.queue.length) voiceListen();
+}
+
+function voiceCutIn() {
+  if (!V.on || V.state !== "speaking") return;
+  V.queue = [];
+  V.stop?.();
+}
+
+function voiceOff() {
+  if (!V.on) return;
+  V.on = false; V.state = "off"; V.queue = [];
+  stopRec();
+  V.stop?.();
+  $("#voice").textContent = "Voice";
+  $("#voice").classList.remove("solid");
+  renderFloor();
+}
+
+async function voiceOn() {
+  if (!Rec) return toast("This browser cannot listen. Chrome and Edge can.");
+  if (!S.case || !S.case.messages.some((m) => m.who !== "user")) return toast("Pose a question first, then talk it over.");
+  V.on = true; V.state = "thinking";
+  $("#voice").textContent = "End voice";
+  $("#voice").classList.add("solid");
+  window.speechSynthesis?.getVoices();
+  try { V.service = (await api("/voice")).service; } catch { V.service = false; }
+  renderFloor();
+  voiceIdle();
+}
+
+function setupVoice() {
+  $("#voice").onclick = () => (V.on ? voiceOff() : voiceOn());
+  $("#said").onclick = voiceCutIn;
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && V.state === "speaking" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); voiceCutIn(); }
+  });
 }
 
 async function act(fn) {
@@ -564,7 +696,7 @@ async function init() {
     $("#say-text").value = "";
     act(() => post(`/cases/${S.case.id}/say`, { text }));
   };
-  setupMic();
+  setupVoice();
   $("#argue").onclick = () => act(() => post(`/cases/${S.case.id}/argue`));
   $("#distil").onclick = () => act(() => post(`/cases/${S.case.id}/distil`));
   $("#open-record").onclick = () => { renderRecord(); $("#record").classList.add("on"); $("#scrim").classList.add("on"); };

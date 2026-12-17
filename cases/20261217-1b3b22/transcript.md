@@ -128,6 +128,26 @@ Keeper, "water keeps no imprint" is too flat for me. Water can keep an after-eff
 
 Archivist, my slow-variable claim is itself unverified, and I concede that. It also sharpens what the map forbids. Any lasting difference should scale with delivered energy and exposure time, and it should vanish once gas and nuclei are matched, whatever the tone. If a pure tone beats an equal-energy noise control, I'm wrong.
 
+## Paige · to the room
+
+So if I hum over a glass of water every morning, is anything actually happening, or am I kidding myself?
+
+## The Archivist of Proof · spoken reply
+
+Probably not much is happening to the water. A hum from your mouth carries very little energy, far below what cavitation or streaming needs, and I know of no measurement showing a lasting change. Whether it does something for you is a separate question, and a fair one. Compared to what, though? A morning without the hum would tell you.
+
+## The Keeper of the Cloister · spoken reply
+
+Probably not much is happening to the water. A hum at a glass is too gentle to change it, and it keeps no memory of your voice. But you might be happening. A slow breath, a quiet minute, the same hour each day. That's real, though I can't promise what it does. So you're not kidding yourself, as long as you know where the effect lives.
+
+## Paige · to the room
+
+Keeper, why do you think so many traditions bless water?
+
+## The Keeper of the Cloister · spoken reply
+
+I think because water is what people can't live without, and it also cleanses and drowns. To bless it is to stop and pay attention before drinking or washing. I can't speak for every tradition, and I'd be guessing at some. But the blessing seems to change the one who blesses.
+
 ## The Loom · what holds
 
 > While it is driven, sound and oscillation measurably change water through thresholded bulk mechanisms (Faraday waves, streaming, cavitation, bubbly-medium acoustics). No one has shown that water keeps a frequency-specific imprint; any lasting after-effect would have to ride on slow variables such as dissolved gas and nuclei, not hydrogen-bond structure.

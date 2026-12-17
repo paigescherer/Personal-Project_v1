@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import brief, council, seed, store
+from . import brief, council, seed, store, voices
 
 app = FastAPI(title="Cross-Disciplinary Translation Engine")
 WEB = store.ROOT / "web"
@@ -113,6 +113,35 @@ async def say(case_id: str, body: Say):
         raise HTTPException(400, "Say something first")
     council.spawn(council.say(case, body.text))
     return {"ok": True}
+
+
+@app.post("/api/cases/{case_id}/voice")
+async def voice(case_id: str, body: Say):
+    case = case_or_404(case_id)
+    room_free(case)
+    if not body.text.strip():
+        raise HTTPException(400, "Nothing was heard")
+    council.spawn(council.voice(case, body.text))
+    return {"ok": True}
+
+
+class Speak(BaseModel):
+    who: str
+    text: str
+
+
+@app.get("/api/voice")
+def voice_config():
+    return {"service": voices.available()}
+
+
+@app.post("/api/speak")
+async def speak(body: Speak):
+    try:
+        audio = await voices.synth(body.who, body.text[:1500])
+    except voices.Unavailable as e:
+        raise HTTPException(503, str(e))
+    return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
 @app.post("/api/cases/{case_id}/argue")
