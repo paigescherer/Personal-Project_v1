@@ -1,0 +1,22 @@
+{
+  "rule": "A source counts as evidence only if it shows how it knows: data, a method, or citations you can follow. A page that states something flatly as fact, with no method behind it, is not evidence, whatever site it is on. Prefer primary research and official statistics. Preprints may be used if labelled as preprints. Encyclopedias and news are pointers to sources, never the source itself.",
+  "primary": [
+    "nih.gov", "ncbi.nlm.nih.gov", "pubmed.ncbi.nlm.nih.gov", "doi.org", "nature.com", "science.org",
+    "sciencedirect.com", "springer.com", "link.springer.com", "wiley.com", "onlinelibrary.wiley.com",
+    "cell.com", "thelancet.com", "nejm.org", "jamanetwork.com", "bmj.com", "plos.org", "journals.plos.org",
+    "pnas.org", "cochrane.org", "cochranelibrary.com", "frontiersin.org", "royalsocietypublishing.org",
+    "aps.org", "journals.aps.org", "iop.org", "iopscience.iop.org", "acs.org", "pubs.acs.org", "rsc.org",
+    "academic.oup.com", "cambridge.org", "tandfonline.com", "sagepub.com", "journals.sagepub.com",
+    "jstor.org", "annualreviews.org", "who.int", "fao.org", "usda.gov", "cdc.gov", "nasa.gov", "noaa.gov",
+    "europepmc.org", "biomedcentral.com", "elifesciences.org", "aip.org", "pubs.aip.org", "agupubs.onlinelibrary.wiley.com"
+  ],
+  "primary_suffixes": [".gov", ".edu", ".ac.uk"],
+  "preprint": ["arxiv.org", "biorxiv.org", "medrxiv.org", "osf.io", "ssrn.com", "researchgate.net", "preprints.org"],
+  "blocked": [
+    "webmd.com", "healthline.com", "medicalnewstoday.com", "verywellhealth.com", "verywellmind.com",
+    "everydayhealth.com", "mindbodygreen.com", "goop.com", "naturalnews.com", "mercola.com", "gaia.com",
+    "collective-evolution.com", "quora.com", "reddit.com", "pinterest.com", "facebook.com", "tiktok.com",
+    "instagram.com", "x.com", "twitter.com", "youtube.com", "wikihow.com", "answers.com", "buzzfeed.com",
+    "dailymail.co.uk", "medium.com", "substack.com", "livestrong.com", "draxe.com", "greenmedinfo.com"
+  ]
+}

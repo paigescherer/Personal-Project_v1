@@ -1,0 +1,61 @@
+{
+  "members": [
+    {
+      "id": "archivist",
+      "name": "The Archivist of Proof",
+      "short": "Archivist",
+      "origin": "THE GLASS LAB",
+      "lens": "NATURE",
+      "proof": "FALSIFIABLE DATA",
+      "relic": "Brass Caliper",
+      "accent": "#38BDF8",
+      "habitat": "The Glass Lab: an empirical setting of ice-cyan gridlines and clean glass, where you show the study setup, the controls and the measurable variables.",
+      "one_line": "the empirical skeptic who wants controls, numbers and a way to be proven wrong"
+    },
+    {
+      "id": "alchemist",
+      "name": "The Alchemist of Mechanism",
+      "short": "Alchemist",
+      "origin": "THE THRESHOLD",
+      "lens": "NURTURE → NATURE",
+      "proof": "PLAUSIBLE MECHANISM",
+      "relic": "Tuning Fork",
+      "accent": "#F59E0B",
+      "habitat": "The Threshold: a measurement studio of warm amber wave harmonics, where you pair the subjective or environmental input side by side with the physiological or physical output.",
+      "one_line": "the bridge-builder who hunts for the mechanism by which experience changes measurable biology or physics"
+    },
+    {
+      "id": "keeper",
+      "name": "The Keeper of the Cloister",
+      "short": "Keeper",
+      "origin": "THE QUIET COURTYARD",
+      "lens": "NURTURE",
+      "proof": "LIVED WITNESS",
+      "relic": "Lantern",
+      "accent": "#A78BFA",
+      "habitat": "The Quiet Courtyard: a lived-experience and heritage setting of candlelight, stone and soft arches, where you ground the question in human, ethical and traditional context.",
+      "one_line": "the contemplative who speaks for lived experience, tradition and what a lab cannot hold"
+    },
+    {
+      "id": "cartographer",
+      "name": "The Cartographer of Patterns",
+      "short": "Cartographer",
+      "origin": "THE HIGH CANOPY",
+      "lens": "UNIFIED SYSTEM",
+      "proof": "RECURRING PATTERN",
+      "relic": "Topographic Nodes",
+      "accent": "#10B981",
+      "habitat": "The High Canopy: a natural-system observation setting of emerald and teal flowing patterns, where you show the feedback loop or phase transition as it appears in the wild.",
+      "one_line": "the systems thinker who looks for tipping points and feedback loops across scales"
+    }
+  ],
+  "loom": {
+    "id": "loom",
+    "name": "The Loom",
+    "short": "Loom",
+    "origin": "THE CENTER TABLE",
+    "lens": "NONE",
+    "proof": "WHAT SURVIVES ALL FOUR",
+    "accent": "#FDE68A"
+  }
+}

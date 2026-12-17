@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Disciplinary Translation Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-stage="1">
+
+<div class="atmo a1"></div><div class="atmo a2"></div><div class="atmo a3"></div><div class="atmo a4"></div>
+<svg class="drafting" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <circle cx="600" cy="600" r="180"/><circle cx="600" cy="600" r="320"/><circle cx="600" cy="600" r="470"/><circle cx="600" cy="600" r="640"/>
+    <circle cx="600" cy="600" r="470" stroke-dasharray="1 11" stroke-width="10" opacity=".6"/>
+    <path d="M600 0v1200M0 600h1200M176 176l848 848M1024 176l-848 848" opacity=".5"/>
+  </g>
+</svg>
+<div class="grain"></div>
+
+<header class="rim">
+  <div class="brand">
+    <h1>Cross-Disciplinary Translation Engine</h1>
+    <span class="badge">IP-Safe Proxy Sandbox</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="council" class="on">Council</button>
+    <button data-view="lexicon">Living Lexicon</button>
+    <button data-view="panel">The Panel</button>
+    <button data-view="brief">Framework Brief</button>
+  </nav>
+  <div class="rim-right">
+    <select id="cases" aria-label="Cases"></select>
+    <button class="pill" id="new">New question</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-council" class="view">
+    <div class="casebar">
+      <div class="question">
+        <span class="tag" id="case-meta"></span>
+        <h2 id="question"></h2>
+      </div>
+      <ol class="scrubber" id="scrubber">
+        <li data-stage="1"><button><b>01</b> The Observatory<i>Opening views</i></button></li>
+        <li data-stage="2"><button><b>02</b> Friction<i>Open discussion</i></button></li>
+        <li data-stage="3"><button><b>03</b> Botanical<i>Show me the proof</i></button></li>
+        <li data-stage="4"><button><b>04</b> Resonance<i>What holds</i></button></li>
+      </ol>
+    </div>
+
+    <div class="room" id="room">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <section class="table" id="table"></section>
+    </div>
+
+    <footer class="floor" id="floor">
+      <p class="said" id="said"></p>
+      <form id="say">
+        <input id="say-text" placeholder="Speak to the room…" autocomplete="off">
+        <button class="pill" type="button" id="mic" title="Speak with your microphone">Mic</button>
+        <button class="pill solid" type="submit">Speak</button>
+        <button class="pill" type="button" id="argue">Let them argue</button>
+        <button class="pill gold" type="button" id="distil">Bring it to the table</button>
+        <button class="pill ghost" type="button" id="open-record">Record</button>
+      </form>
+    </footer>
+  </section>
+
+  <section id="view-lexicon" class="view page" hidden>
+    <h2 class="page-title">Living Lexicon</h2>
+    <p class="lede">Words that make a skeptical listener stop listening, with a grounded equivalent. It grows each time the Loom weaves a conversation.</p>
+    <div class="lex-tools">
+      <input id="lex-search" placeholder="Search terms…">
+      <div class="pills" id="lex-pills"></div>
+    </div>
+    <div class="table-wrap"><table class="lex" id="lex-table"></table></div>
+    <p class="fine">A <b>translation</b> says the same thing in plainer words. A <b>new claim</b> asserts something different and needs its own evidence.</p>
+  </section>
+
+  <section id="view-panel" class="view page" hidden>
+    <h2 class="page-title">The Panel</h2>
+    <p class="lede">Four standing members and the Loom. Each has a soul file that stays fixed and a journal that grows after every conversation.</p>
+    <div id="panel-cards" class="panel-cards"></div>
+    <div id="policy" class="policy"></div>
+  </section>
+
+  <section id="view-brief" class="view page" hidden>
+    <h2 class="page-title">Framework Brief</h2>
+    <div class="brief">
+      <article>
+        <span class="tag">[ CORE THESIS ]</span>
+        <p class="quote">Finding the truth isn’t enough if you can’t translate it across the rooms that need to hear it.</p>
+        <p>Cutting-edge work gets stuck in a translation gap. When physical science uses words that sound mystical, skeptics dismiss it, investors get nervous and practitioners tune out. This engine puts four different ways of knowing in one room and keeps them talking until the shared finding, and the real disagreement, are both plain.</p>
+      </article>
+      <article>
+        <span class="tag">[ NATURE &amp; NURTURE ]</span>
+        <p><b>Nature</b> is hardwired physical reality. <b>Nurture</b> is lived environment, belief and care. The council treats them as two distances from which to view one system. Each conversation ends by placing the shared truth on the line between them.</p>
+      </article>
+      <article>
+        <span class="tag">[ IP-SAFE PROXY DOMAINS ]</span>
+        <p>The framework is exercised on public, non-proprietary topics. No company data is built into the tool. A question can be marked <b>keep on this machine only</b>, which keeps its files, transcript and the panel's notes about it out of anything pushed to GitHub.</p>
+      </article>
+      <article>
+        <span class="tag">[ HOW A CONVERSATION RUNS ]</span>
+        <p>Each member forms a view alone and may search the literature. They then argue for two rounds. After that the floor is yours: speak to the room, take one member aside, ask for proof, or have the Loom weave what holds. Members write a journal entry after each exchange and carry it into the next question.</p>
+      </article>
+      <article class="wide">
+        <span class="tag">[ WHERE IT APPLIES ]</span>
+        <div class="verticals">
+          <div><h4>AgTech / Climate Tech</h4><p>Field results that need to convince agronomists, growers and funders at once.</p></div>
+          <div><h4>BioTech &amp; Wellness</h4><p>Mind-body findings stated in terms a clinician will read.</p></div>
+          <div><h4>Deep Tech / Hardware</h4><p>Novel physical effects described without borrowed vocabulary.</p></div>
+          <div><h4>Corporate R&amp;D / Venture Studios</h4><p>Choosing the one experiment that moves several audiences.</p></div>
+        </div>
+      </article>
+      <p class="fine">The four members are one AI model given four characters. They can be wrong and they share blind spots. This is a thinking aid and a thought experiment. It is not medical, legal or financial advice.</p>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer right" id="private" aria-hidden="true">
+  <header id="private-head"></header>
+  <div class="thread" id="private-thread"></div>
+  <form id="private-form">
+    <input id="private-text" placeholder="Ask privately…" autocomplete="off">
+    <button class="pill solid" type="submit">Send</button>
+  </form>
+</aside>
+
+<aside class="drawer left" id="record" aria-hidden="true">
+  <header><span class="tag">[ THE RECORD ]</span><h3>Everything said, in order</h3><button class="close" data-close>×</button></header>
+  <div class="thread" id="record-thread"></div>
+</aside>
+
+<div class="portal" id="portal" aria-hidden="true">
+  <div class="motif" id="portal-motif"></div>
+  <button class="pill" id="portal-back">← Return to the Council</button>
+  <div class="portal-body" id="portal-body"></div>
+</div>
+
+<dialog id="ask">
+  <form id="ask-form" method="dialog">
+    <span class="tag">[ CONVENE THE COUNCIL ]</span>
+    <h3>What should they examine?</h3>
+    <textarea id="ask-text" rows="4" placeholder="Pose a question, a claim or an idea…"></textarea>
+    <div class="starters" id="starters"></div>
+    <label class="drop" id="drop">
+      <input type="file" id="ask-files" multiple accept=".pdf,.docx,.txt,.md,.csv">
+      <span id="drop-label">Attach files (PDF, Word, text), optional</span>
+    </label>
+    <label class="check"><input type="checkbox" id="ask-local"> Keep this case on this machine only (never pushed to GitHub)</label>
+    <div class="row">
+      <button class="pill ghost" type="button" id="ask-cancel">Cancel</button>
+      <button class="pill solid" type="submit">Convene</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

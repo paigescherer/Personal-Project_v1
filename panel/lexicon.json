@@ -1,0 +1,119 @@
+[
+  {
+    "term": "Miracle / Instantaneous Healing",
+    "trigger": "Triggers immediate disbelief; implies physics was broken",
+    "grounded": "Rapid non-linear phase transition / spontaneous remission",
+    "rewrite": "A statistically anomalous, rapid shift in biological state following a major internal intervention.",
+    "category": "Healing & Mind-Body",
+    "kind": "translation",
+    "case": null
+  },
+  {
+    "term": "Energetic Shift",
+    "trigger": "Sounds like crystal healing or unmeasurable vibes",
+    "grounded": "Autonomic nervous system state-shift (sympathetic to parasympathetic)",
+    "rewrite": "Measurable transition from chronic fight-or-flight into parasympathetic recovery dominance.",
+    "category": "Healing & Mind-Body",
+    "kind": "translation",
+    "case": null
+  },
+  {
+    "term": "Quantum Collapse (in Biology)",
+    "trigger": "Physics gatekeepers immediately flag misuse of subatomic math",
+    "grounded": "Probabilistic biological outcome / epigenetic expression",
+    "rewrite": "A shift in internal conditions that alters gene expression and downstream immune probability.",
+    "category": "Healing & Mind-Body",
+    "kind": "new-claim",
+    "case": null
+  },
+  {
+    "term": "Surrender / Faith",
+    "trigger": "Sounds purely religious and inaccessible to secular scientists",
+    "grounded": "Cessation of hypervigilance / psychological threat deactivation",
+    "rewrite": "Dropping chronic psychological resistance, measurably lowering cortisol and sympathetic tone.",
+    "category": "Healing & Mind-Body",
+    "kind": "new-claim",
+    "case": null
+  },
+  {
+    "term": "Frequency / Vibration",
+    "trigger": "Lives in the 'wellness scam' neighborhood in people's heads",
+    "grounded": "Specific oscillation rate (Hz), acoustic/EM wave modulation",
+    "rewrite": "A targeted physical oscillation input measured in Hertz and amplitude.",
+    "category": "Physics & Water",
+    "kind": "translation",
+    "case": null
+  },
+  {
+    "term": "Coherence",
+    "trigger": "Often used vaguely to mean 'good mood' or 'alignment'",
+    "grounded": "Phase-locked synchronization (HRV / EEG coupling)",
+    "rewrite": "Synchronized phase alignment across autonomic, cardiac, and neural rhythms.",
+    "category": "Systems & Energy",
+    "kind": "translation",
+    "case": null
+  },
+  {
+    "term": "Living / Structured Water",
+    "trigger": "Instantly associated with pseudoscience marketing",
+    "grounded": "Altered physical properties (surface tension, dissolved oxygen, hydration dynamics)",
+    "rewrite": "Water exhibiting measurable shifts in physical transport and boundary-layer properties.",
+    "category": "Physics & Water",
+    "kind": "new-claim",
+    "case": null
+  },
+  {
+    "term": "Alignment",
+    "trigger": "Corporate buzzword or vague spiritual platitude",
+    "grounded": "Systemic equilibrium / homeostatic optimization",
+    "rewrite": "Bringing physiological or operational variables into stable, low-friction equilibrium.",
+    "category": "Systems & Energy",
+    "kind": "translation",
+    "case": null
+  },
+  {
+    "term": "structured water",
+    "trigger": "Implies a persistent molecular order that hydrogen-bond lifetimes of about 1 ps contradict.",
+    "grounded": "A measurable difference in spectra, viscosity, surface tension, gas content or nuclei between treated and sham water.",
+    "rewrite": "Sonicated water showed lower dissolved oxygen than sham water an hour later.",
+    "category": "Physics & Water",
+    "kind": "new-claim",
+    "case": "20261217-1b3b22"
+  },
+  {
+    "term": "memory (of water)",
+    "trigger": "Evokes Benveniste, whose result failed blinded replication, and Hirst's failed replication.",
+    "grounded": "A persistent, frequency-specific after-effect in a measurable property after the drive stops.",
+    "rewrite": "We tested whether a property differed between matched-frequency treatments after the drive stopped.",
+    "category": "Physics & Water",
+    "kind": "new-claim",
+    "case": "20261217-1b3b22"
+  },
+  {
+    "term": "imprint",
+    "trigger": "Suggests information stored in the liquid.",
+    "grounded": "A slow-relaxing change in state, such as dissolved gas or nucleus population, that tracks energy dose.",
+    "rewrite": "Sonication left a dose-dependent change in nucleus population that relaxed over an hour.",
+    "category": "Physics & Water",
+    "kind": "new-claim",
+    "case": "20261217-1b3b22"
+  },
+  {
+    "term": "frequency (as healing variable)",
+    "trigger": "Treats a tone as a specific agent without controlling power, geometry or expectation.",
+    "grounded": "Drive frequency as one parameter alongside amplitude, energy dose and geometry, tested against matched controls.",
+    "rewrite": "At equal delivered energy, did 432 Hz and 440 Hz differ in outcome?",
+    "category": "Systems & Energy",
+    "kind": "translation",
+    "case": "20261217-1b3b22"
+  },
+  {
+    "term": "calming",
+    "trigger": "Vague benefit claim attributed to the water or the sound without measurement.",
+    "grounded": "Changes in autonomic tone such as breath rate, heart-rate variability and sleep, measured against a sham sound.",
+    "rewrite": "Participants heard a bowl hum or sham hum, and we compared HRV and sleep with a blinded assessor.",
+    "category": "Healing & Mind-Body",
+    "kind": "translation",
+    "case": "20261217-1b3b22"
+  }
+]

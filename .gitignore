@@ -1,0 +1,8 @@
+.uploads/
+.venv/
+__pycache__/
+*.pyc
+.env
+# cases marked "keep on this machine only"
+cases/_local/
+panel/*/memory.local.md

@@ -1,0 +1,143 @@
+{
+  "id": "example-instantaneous-healing",
+  "title": "Instantaneous Healing & Radical Remission",
+  "question": "Instantaneous Healing & Radical Remission: when a person recovers suddenly and against the odds, what is actually happening?",
+  "local": false,
+  "created": "2026-12-17T23:23:55",
+  "updated": "2026-12-17T23:28:28",
+  "stage": 1,
+  "files": [],
+  "messages": [
+    {
+      "id": "04820276d4",
+      "who": "archivist",
+      "kind": "opening",
+      "round": 0,
+      "ts": "2026-12-17T23:23:55",
+      "position": "Rule out the ordinary explanations before invoking fields or miracles.",
+      "text": "Calling it 'instantaneous' usually ignores years of silent immune activity or an initial misdiagnosis. Before we invoke quantum fields or miracles, we have to rule out regression to the mean, spontaneous mutation loss, and the documented ceiling of the placebo effect.",
+      "sources": []
+    },
+    {
+      "id": "10a04d3c50",
+      "who": "alchemist",
+      "kind": "opening",
+      "round": 0,
+      "ts": "2026-12-17T23:23:55",
+      "position": "A shift out of chronic stress changes measurable biology faster than linear models predict.",
+      "text": "When a person shifts from chronic survival stress into elevated emotion and physiological coherence, they stop signaling stress genes. We are observing rapid shifts in autonomic regulation, HRV, and neurochemistry that happen far faster than classical linear biology predicted.",
+      "sources": []
+    },
+    {
+      "id": "495abdadc9",
+      "who": "keeper",
+      "kind": "opening",
+      "round": 0,
+      "ts": "2026-12-17T23:23:55",
+      "position": "Healing arrives at the moment of surrender, and that doorway is inner and relational.",
+      "text": "Across every spiritual tradition, healing arrives in the moment of total surrender—when the ego stops trying to force an outcome. You can measure the blood work afterward, but the doorway itself is relational, inner, and beyond what a petri dish can capture.",
+      "sources": []
+    },
+    {
+      "id": "4debd00ff3",
+      "who": "cartographer",
+      "kind": "opening",
+      "round": 0,
+      "ts": "2026-12-17T23:23:55",
+      "position": "Bodies are complex systems that sit still and then tip.",
+      "text": "Complex biological systems don't always change linearly; they hit tipping points. Just like water suddenly freezes at 0°C after gradually losing heat, a human body can look 'stuck' until one final internal shift tips the entire system into a new equilibrium.",
+      "sources": []
+    }
+  ],
+  "private": {},
+  "proofs": {
+    "cartographer": {
+      "title": "The Lake Before It Turns: Warning Signs in Sudden Recovery",
+      "scene": "From the High Canopy I watch a clear lake slowly cloud over, and it takes longer to settle after each gust of wind, which is the mark of a system near its edge. I'm looking for that same slowing in human bodies and moods, and I'm also checking whether the forest has really shown me any recovery that fits the pattern.",
+      "cards": [
+        {
+          "label": "THE PATTERN (ECOLOGY)",
+          "claim": "At the level of ecosystems and simple models, systems near a tipping point recover more slowly from small shocks, and their fluctuations show rising autocorrelation and variance. This is a prediction that could fail, and it comes from a mechanism rather than from resemblance alone.",
+          "evidence": "Scheffer et al. 2009 (Nature 461:53-59) review critical slowing down as producing three signals: slower recovery from perturbation, rising autocorrelation and rising variance. The support they cite is mostly models and controlled experiments, with lasers and neurons given as examples. I only read the review PDF, not the publisher's full text. They do not claim every transition gives warning.",
+          "source_title": "Early-warning signals for critical transitions (Scheffer et al., Nature 2009)",
+          "url": "https://pdodds.w3.uvm.edu/files/papers/others/2009/scheffer2009a.pdf",
+          "strength": "strong",
+          "tier": "primary"
+        },
+        {
+          "label": "THE PATTERN (HUMAN MOOD)",
+          "claim": "The same early-warning logic has been tested in a human system, mood, and may predict shifts into and out of depression. This is the closest thing I have to a human test of my claim. It is not a test of sudden healing.",
+          "evidence": "van de Leemput et al. 2014 (PNAS 111:87-92) analysed self-recorded mood time series and reported that critical-slowing-down indicators were associated with upcoming transitions into depression and with recovery in patients. I did not retrieve the effect sizes, so I'm giving no numbers. The finding rests largely on between-person data.",
+          "source_title": "Critical slowing down as early warning for the onset and termination of depression (PNAS 2014)",
+          "url": "https://www.pnas.org/doi/pdf/10.1073/pnas.1312114110",
+          "strength": "moderate",
+          "tier": "primary"
+        },
+        {
+          "label": "AGAINST ME",
+          "claim": "The depression result is not yet proof that bodies give warning before a tipping point. Critics say the indicators were shown across people, while the theory predicts them within a single person approaching a threshold.",
+          "evidence": "Bos and De Jonge published a PNAS letter titled 'Critical slowing down in depression is a great idea that still needs empirical proof'. The authors replied that the between-subject data are a first empirical support. That exchange is still a disagreement, and I count it against my pattern until within-person data arrive.",
+          "source_title": "'Critical slowing down in depression' is a great idea that still needs empirical proof (Bos & De Jonge, PNAS)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3956175/",
+          "strength": "moderate",
+          "tier": "primary"
+        },
+        {
+          "label": "THE PHENOMENON IS RARE",
+          "claim": "Sudden remission is real but very rare. Its mechanism is unestablished, and the literature is mostly case reports. So nobody has yet shown that a tipping-point model explains it, and I can't claim that.",
+          "evidence": "A review of 504 reported cases from 1900 to 1987 estimated roughly 1 in 80,000 cancers, and it concluded that the literature cannot give unambiguous mechanisms. Immune involvement is the most discussed. A systematic review of hepatocellular carcinoma found a spontaneous objective partial regression rate of 0.406%. These are counts of reported cases. They are not measurements of warning signs.",
+          "source_title": "Acta Oncologica review of spontaneous regression of cancer (1900-1987 cases)",
+          "url": "https://www.tandfonline.com/doi/pdf/10.3109/02841869009090048",
+          "strength": "moderate",
+          "tier": "primary"
+        }
+      ],
+      "missing": "A prospective, within-person time series, such as repeated immune, autonomic and symptom measures in people with chronic disease, that shows rising autocorrelation and variance and slower recovery from small perturbations before a sudden remission. The same series would also need to show that matched people who never remit do not show those signs. The pattern forbids that second case. Nobody has collected that data yet.",
+      "ts": "2026-12-17T23:28:28"
+    }
+  },
+  "audiences": {
+    "scientist": {
+      "cares": "Whether a claimed effect survives rigorous ruling-out of confounds and can be tied to a measurable, falsifiable mechanism.",
+      "avoid": [
+        "quantum field",
+        "miracle",
+        "instantaneous healing",
+        "energy coherence",
+        "surrender heals",
+        "the body knows"
+      ],
+      "proof": "A pre-registered, prospective study with adjudicated diagnoses (histology or imaging reviewed blind), controls for misdiagnosis, regression to the mean and placebo, and continuous physiological measures (HRV, EEG, cytokine or gene-expression panels) that show a change preceding or accompanying the clinical turn, replicated independently.",
+      "hook": "Before explaining sudden recoveries, we should first rule out the ordinary causes: misdiagnosis, slow unnoticed immune activity, regression to the mean and placebo. The council could not agree on what remains after that, but it did agree on a testable core: complex systems can shift non-linearly, and a change in stress state often comes before the turning point. That claim is measurable. A prospective study with confirmed diagnoses and continuous HRV, EEG and cytokine tracking could show whether the shift is real and whether it explains anything."
+    }
+  },
+  "table": {
+    "thread": "All four lenses agree that human biology is capable of rapid, non-linear shifts—and that a radical change in internal state (moving from chronic fear/stress to safety/surrender) frequently precedes the physical turning point, even though they disagree on whether the mechanism is divine, neurochemical, or systemic.",
+    "verdict": "",
+    "agreements": [
+      "Human biology is capable of rapid, non-linear shifts.",
+      "A radical change in internal state frequently precedes the physical turning point."
+    ],
+    "tensions": [
+      "Whether the mechanism is divine (Keeper), neurochemical (Alchemist) or systemic (Cartographer).",
+      "Whether the cases survive ordinary explanations such as misdiagnosis and regression to the mean (Archivist)."
+    ],
+    "shifts": [],
+    "actions": [],
+    "lexicon": [],
+    "bridge": {
+      "friction": "Mystics point to inner surrender; Clinicians demand immune biomarkers; Investors need repeatable, scalable interventions.",
+      "mistake": "Running blood tests only after the fact (misses the mental shift) OR collecting only anecdotal stories (immediately rejected by science).",
+      "test": "A longitudinal, real-time autonomic & biomarker study tracking patients during deep meditative/prayer states using continuous HRV, EEG coherence, and inflammatory gene expression (cytokines) simultaneously.",
+      "unlocks": [
+        "Scientists: mechanism measured as it happens",
+        "Investors: a repeatable, scalable protocol",
+        "Practitioners & Patients: the inner shift is taken seriously"
+      ]
+    },
+    "balance": 55,
+    "balance_note": "An inner, lived shift (Nurture) appears to precede a hardwired biological one (Nature).",
+    "ts": "2026-12-17T23:23:55"
+  },
+  "seeded": true
+}
