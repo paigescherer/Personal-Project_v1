@@ -3,11 +3,11 @@ import asyncio
 import json
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import council, seed, store
+from . import brief, council, seed, store
 
 app = FastAPI(title="Cross-Disciplinary Translation Engine")
 WEB = store.ROOT / "web"
@@ -172,6 +172,12 @@ async def audience(case_id: str, room: str):
         return await council.audience(case, room)
     except Exception as e:
         raise HTTPException(502, f"The Loom {e}")
+
+
+@app.get("/api/character-brief.md")
+def character_brief():
+    return Response(brief.build(), media_type="text/markdown; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="council-character-brief.md"'})
 
 
 @app.get("/")
